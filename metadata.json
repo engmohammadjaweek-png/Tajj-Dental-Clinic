@@ -1,0 +1,6 @@
+{
+  "name": "محول العملات السورية",
+  "description": "تطبيق أندرويد يعمل دون إنترنت لتحويل الدولار الأمريكي والليرة السورية الجديدة والقديمة فوراً بسعر صرف قابل للتعديل والحفظ التلقائي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

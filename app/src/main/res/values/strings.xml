@@ -1,0 +1,49 @@
+<resources>
+    <string name="app_name">محول العملات السورية</string>
+    <string name="app_subtitle">تحويل فوري ودقيق بين الدولار والليرة السورية</string>
+    <string name="offline_badge">يعمل دون إنترنت</string>
+
+    <!-- Currencies -->
+    <string name="currency_usd_title">الدولار الأمريكي</string>
+    <string name="currency_usd_subtitle">العملة المرجعية العالمية</string>
+    <string name="currency_usd_code">USD</string>
+    <string name="currency_usd_symbol">$</string>
+
+    <string name="currency_new_syp_title">الليرة السورية الجديدة</string>
+    <string name="currency_new_syp_subtitle">تساوي 100 ليرة سورية قديمة</string>
+    <string name="currency_new_syp_badge">جديدة</string>
+    <string name="currency_new_syp_code">SYP</string>
+
+    <string name="currency_old_syp_title">الليرة السورية القديمة</string>
+    <string name="currency_old_syp_subtitle">الفئة التقليدية المتداولة</string>
+    <string name="currency_old_syp_badge">قديمة</string>
+    <string name="currency_old_syp_code">SYP</string>
+
+    <string name="amount_placeholder">0</string>
+    <string name="active_input_badge">إدخال نشط</string>
+    <string name="quick_amounts_label">مبالغ سريعة بالدولار</string>
+
+    <!-- Exchange rate -->
+    <string name="rate_card_title">سعر الصرف اليدوي</string>
+    <string name="rate_auto_saved">محفوظ تلقائياً</string>
+    <string name="rate_custom_badge">سعر مخصص</string>
+    <string name="rate_default_badge">السعر الافتراضي</string>
+    <string name="rate_old_label">1 دولار = (ليرة قديمة)</string>
+    <string name="rate_new_label">1 دولار = (ليرة جديدة)</string>
+    <string name="rate_formula_hint">1 ليرة سورية جديدة = 100 ليرة سورية قديمة</string>
+    <string name="rate_invalid_error">يرجى إدخال سعر صرف أكبر من صفر لتفعيل التحويل</string>
+    <string name="rate_summary_format">1 $ = %1$s ل.س جديدة = %2$s ل.س قديمة</string>
+    <string name="rate_saved_feedback">تم حفظ سعر الصرف الجديد تلقائياً</string>
+
+    <!-- Actions -->
+    <string name="action_clear_amounts">مسح جميع المبالغ</string>
+    <string name="action_reset_rate">إعادة السعر الافتراضي</string>
+    <string name="action_copy_amount">نسخ المبلغ</string>
+    <string name="action_clear_field">مسح الخانة</string>
+    <string name="action_swap_hint">اكتب في أي خانة ليتم تحويل الباقي مباشرة</string>
+
+    <!-- Feedback -->
+    <string name="copied_feedback">تم نسخ %1$s بنجاح</string>
+    <string name="cleared_feedback">تم مسح جميع المبالغ</string>
+    <string name="reset_rate_feedback">تمت إعادة سعر الصرف إلى 15,000 قديمة / 150 جديدة</string>
+</resources>
