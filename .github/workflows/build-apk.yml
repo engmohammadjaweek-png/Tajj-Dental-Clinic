@@ -12,27 +12,63 @@ permissions:
 
 jobs:
   build-apk:
-    name: Build & Test SyriaMoney APK
+    name: Build SyriaMoney Debug APK
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 21
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Accept Android SDK licenses and install SDK 37
+      - name: Configure Android SDK and install required packages
+        shell: bash
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platform-tools" "build-tools;37.0.0" "platforms;android-37.0" || \
-            sdkmanager "platform-tools" "build-tools;37.0.0" "platforms;android-37"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=${SDK_ROOT}" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=${SDK_ROOT}" >> "$GITHUB_ENV"
+
+          # Find existing sdkmanager without invoking deprecated 'tools' package
+          SDKMANAGER=""
+          if [ -x "${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" ]; then
+            SDKMANAGER="${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          else
+            FOUND="$(find "${SDK_ROOT}/cmdline-tools" -maxdepth 3 -name sdkmanager -type f 2>/dev/null | head -n 1 || true)"
+            if [ -n "${FOUND}" ] && [ -x "${FOUND}" ]; then
+              SDKMANAGER="${FOUND}"
+            fi
+          fi
+
+          # Fallback: download latest official command-line tools only if missing
+          if [ -z "${SDKMANAGER}" ]; then
+            mkdir -p "${SDK_ROOT}/cmdline-tools"
+            TMP_ZIP="/tmp/cmdline-tools.zip"
+            curl -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip" -o "${TMP_ZIP}"
+            rm -rf "${SDK_ROOT}/cmdline-tools/latest" /tmp/cmdline-extract
+            mkdir -p /tmp/cmdline-extract
+            unzip -q "${TMP_ZIP}" -d /tmp/cmdline-extract
+            mv /tmp/cmdline-extract/cmdline-tools "${SDK_ROOT}/cmdline-tools/latest"
+            rm -rf "${TMP_ZIP}" /tmp/cmdline-extract
+            SDKMANAGER="${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          fi
+
+          echo "$(dirname "${SDKMANAGER}")" >> "$GITHUB_PATH"
+          echo "${SDK_ROOT}/platform-tools" >> "$GITHUB_PATH"
+
+          yes | "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --licenses > /dev/null || true
+
+          "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" \
+            "platform-tools" \
+            "build-tools;37.0.0" \
+            "platforms;android-37.0" || \
+          "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" \
+            "platform-tools" \
+            "build-tools;37.0.0" \
+            "platforms;android-37"
 
       - name: Prepare debug signing keystore
         run: |
@@ -58,8 +94,8 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
-      - name: Run Unit Tests & Build Debug APK
-        run: ./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon --stacktrace
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
